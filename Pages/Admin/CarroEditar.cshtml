@@ -1,0 +1,42 @@
+@page
+@model RimacAutomobill.Pages.AdminCarroEditarModel
+@{
+    ViewData["Title"] = "Editar veículo";
+}
+
+<h1 class="h3 mb-3">Editar veículo #@Model.Id</h1>
+
+<form method="post" class="card card-body shadow-sm" style="max-width: 640px;">
+    <input type="hidden" asp-for="Id" />
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="Marca" class="form-label">Marca</label>
+            <input asp-for="Marca" class="form-control" />
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Modelo" class="form-label">Modelo</label>
+            <input asp-for="Modelo" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Placa" class="form-label">Placa</label>
+            <input asp-for="Placa" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <label asp-for="Ano" class="form-label">Ano</label>
+            <input asp-for="Ano" type="number" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Km" class="form-label">Quilometragem</label>
+            <input asp-for="Km" type="number" min="0" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Diaria" class="form-label">Diária (R$)</label>
+            <input asp-for="Diaria" type="number" min="0" step="0.01" class="form-control" />
+        </div>
+    </div>
+    <p class="text-muted small mt-3 mb-0">Pedidos já registrados mantêm o valor calculado na época.</p>
+    <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-dark">Salvar alterações</button>
+        <a class="btn btn-outline-secondary" asp-page="/Admin/Carros">Cancelar</a>
+    </div>
+</form>

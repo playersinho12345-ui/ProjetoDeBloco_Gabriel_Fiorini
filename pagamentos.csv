@@ -1,0 +1,4 @@
+IdPagamento,IdPedido,Valor,FormaPagamento,Status,DataPagamento,IdTransacao
+1,1,15000,Pix,Aprovado,2026-10-18T00:00:00.0000000,TX-0000000001
+2,2,7000,CartaoCredito,Pendente,,
+3,3,77000,Pix,Aprovado,2026-12-02T18:58:45.3316053-03:00,TX-A625B2DE7BFD

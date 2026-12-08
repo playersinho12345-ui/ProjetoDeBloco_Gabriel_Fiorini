@@ -1,0 +1,15 @@
+IdCarro,Marca,Modelo,AnoFabricacao,Quilometragem,ValorDiaria,Placa,Situacao
+1,Rimac,Nevera,2025,100,5000,RMC1A25,Disponivel
+2,Rimac,Concept One,2024,250,3500,RMC2B24,Disponivel
+3,Tesla,Model S Plaid,2025,8200,1800,TSL3P25,Disponivel
+4,Porsche,Taycan Turbo S,2025,5400,2200,PRS4T25,Disponivel
+5,Lucid,Air Sapphire,2025,3100,2600,LCD5S25,Disponivel
+6,Lotus,Evija,2024,1200,9500,LTS6E24,Disponivel
+7,Pininfarina,Battista,2024,900,11000,PNF7B24,Disponivel
+8,Ferrari,SF90 Stradale,2024,4300,7800,FRR8S24,Disponivel
+9,Lamborghini,Revuelto,2025,800,9000,LMB9R25,Manutencao
+10,McLaren,Artura,2025,2700,6200,MCL10A25,Disponivel
+11,Aston Martin,Valkyrie,2024,600,12000,AST11V24,Disponivel
+12,Koenigsegg,Jesko,2024,450,12500,KNG12J24,Disponivel
+13,Pagani,Utopia,2025,300,11500,PGN13U25,Disponivel
+14,Bugatti,Chiron Sport,2023,6200,10500,BGT14C23,Disponivel

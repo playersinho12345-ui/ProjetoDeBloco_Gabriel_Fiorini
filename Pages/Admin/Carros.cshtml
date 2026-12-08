@@ -1,0 +1,78 @@
+@page
+@model RimacAutomobill.Pages.AdminCarrosModel
+@{
+    ViewData["Title"] = "Gerenciar veículos";
+}
+
+<h1 class="h3 mb-3">Gerenciar veículos</h1>
+
+<form method="post" asp-page-handler="Cadastrar" class="card card-body shadow-sm mb-4">
+    <h2 class="h5">Cadastrar veículo</h2>
+    <div class="row g-2">
+        <div class="col-md-2"><input asp-for="Marca" class="form-control" placeholder="Marca" /></div>
+        <div class="col-md-2"><input asp-for="Modelo" class="form-control" placeholder="Modelo" /></div>
+        <div class="col-md-2"><input asp-for="Placa" class="form-control" placeholder="Placa" /></div>
+        <div class="col-md-1"><input asp-for="Ano" type="number" class="form-control" placeholder="Ano" /></div>
+        <div class="col-md-2"><input asp-for="Km" type="number" min="0" class="form-control" placeholder="Km" /></div>
+        <div class="col-md-2"><input asp-for="Diaria" type="number" min="0" step="0.01" class="form-control" placeholder="Diária (R$)" /></div>
+        <div class="col-md-1 d-grid"><button type="submit" class="btn btn-dark">Salvar</button></div>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Veículo</th>
+                <th>Placa</th>
+                <th>Ano</th>
+                <th>Km</th>
+                <th class="text-end">Diária</th>
+                <th>Situação</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var carro in Model.Carros)
+            {
+                string badge = carro.Situacao switch
+                {
+                    SituacaoCarro.Disponivel => "bg-success",
+                    SituacaoCarro.Alugado => "bg-primary",
+                    _ => "bg-warning text-dark"
+                };
+                <tr>
+                    <td>@carro.IdCarro</td>
+                    <td>@carro.Marca @carro.Modelo</td>
+                    <td>@carro.Placa</td>
+                    <td>@carro.AnoFabricacao</td>
+                    <td>@carro.Quilometragem</td>
+                    <td class="text-end">@Formato.Brl(carro.ValorDiaria)</td>
+                    <td><span class="badge @badge">@carro.Situacao</span></td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" asp-page="/Admin/CarroEditar" asp-route-id="@carro.IdCarro">Editar</a>
+                        @if (carro.Situacao == SituacaoCarro.Disponivel)
+                        {
+                            <form method="post" asp-page-handler="Situacao" asp-route-id="@carro.IdCarro" class="d-inline">
+                                <input type="hidden" name="situacao" value="Manutencao" />
+                                <button type="submit" class="btn btn-sm btn-outline-warning">Manutenção</button>
+                            </form>
+                        }
+                        else if (carro.Situacao == SituacaoCarro.Manutencao)
+                        {
+                            <form method="post" asp-page-handler="Situacao" asp-route-id="@carro.IdCarro" class="d-inline">
+                                <input type="hidden" name="situacao" value="Disponivel" />
+                                <button type="submit" class="btn btn-sm btn-outline-success">Disponibilizar</button>
+                            </form>
+                        }
+                        <form method="post" asp-page-handler="Remover" asp-route-id="@carro.IdCarro" class="d-inline"
+                              onsubmit="return confirm('Remover este veículo?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Remover</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

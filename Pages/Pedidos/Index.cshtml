@@ -1,0 +1,117 @@
+@page
+@model RimacAutomobill.Pages.PedidosIndexModel
+@{
+    ViewData["Title"] = "Pedidos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Pedidos de aluguel</h1>
+    <a class="btn btn-dark" asp-page="/Index">Novo pedido</a>
+</div>
+
+@if (!Model.EhOperador)
+{
+    <div class="alert alert-secondary small">
+        Para validar, liberar ou devolver veículos, <a asp-page="/Login">entre como operador</a> (carlos / op123456).
+        O pagamento pode ser feito pelo cliente aqui mesmo.
+    </div>
+}
+
+@if (Model.Pedidos.Count == 0)
+{
+    <div class="alert alert-info">Nenhum pedido registrado ainda.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Cliente</th>
+                    <th>Veículo</th>
+                    <th>Período</th>
+                    <th>Retirada</th>
+                    <th class="text-end">Total</th>
+                    <th>Status</th>
+                    <th>Pagamento</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var d in Model.Pedidos)
+                {
+                    var p = d.Pedido;
+                    bool pago = d.Pagamento != null && d.Pagamento.Status == StatusPagamento.Aprovado;
+                    string badge = p.Status switch
+                    {
+                        StatusPedido.Pendente => "bg-warning text-dark",
+                        StatusPedido.Validado => "bg-info text-dark",
+                        StatusPedido.EmAndamento => "bg-primary",
+                        StatusPedido.Finalizado => "bg-success",
+                        _ => "bg-secondary"
+                    };
+                    <tr>
+                        <td>@p.IdPedido</td>
+                        <td>@d.NomeCliente</td>
+                        <td>@d.DescricaoCarro</td>
+                        <td>@Formato.Data(p.DataInicio) a @Formato.Data(p.DataFim)</td>
+                        <td>@p.LocalRetirada</td>
+                        <td class="text-end">@Formato.Brl(p.ValorTotal)</td>
+                        <td><span class="badge @badge">@p.Status</span></td>
+                        <td>
+                            @if (d.Pagamento == null)
+                            {
+                                <span class="text-muted">sem pagamento</span>
+                            }
+                            else
+                            {
+                                <span>@d.Pagamento.Status</span>
+                                <div class="small text-muted">@d.Pagamento.FormaPagamento @d.Pagamento.IdTransacao</div>
+                            }
+                        </td>
+                        <td>
+                            @if ((p.Status == StatusPedido.Pendente || p.Status == StatusPedido.Validado) && !pago)
+                            {
+                                <form method="post" asp-page-handler="Pagar" asp-route-id="@p.IdPedido" class="d-flex gap-1 mb-1">
+                                    <select name="forma" class="form-select form-select-sm">
+                                        <option value="Pix">Pix</option>
+                                        <option value="CartaoCredito">Cartão de crédito</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-success">Pagar</button>
+                                </form>
+                            }
+                            @if (Model.EhOperador)
+                            {
+                                if (p.Status == StatusPedido.Pendente)
+                                {
+                                    <form method="post" asp-page-handler="Validar" asp-route-id="@p.IdPedido" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-primary">Validar</button>
+                                    </form>
+                                    <form method="post" asp-page-handler="Rejeitar" asp-route-id="@p.IdPedido" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Rejeitar</button>
+                                    </form>
+                                }
+                                else if (p.Status == StatusPedido.Validado)
+                                {
+                                    <form method="post" asp-page-handler="Liberar" asp-route-id="@p.IdPedido" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-primary">Liberar veículo</button>
+                                    </form>
+                                    <form method="post" asp-page-handler="Cancelar" asp-route-id="@p.IdPedido" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Cancelar</button>
+                                    </form>
+                                }
+                                else if (p.Status == StatusPedido.EmAndamento)
+                                {
+                                    <form method="post" asp-page-handler="Devolver" asp-route-id="@p.IdPedido" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-success">Registrar devolução</button>
+                                    </form>
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

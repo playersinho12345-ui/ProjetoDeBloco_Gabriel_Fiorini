@@ -1,0 +1,83 @@
+@page
+@model RimacAutomobill.Pages.PedidosNovoModel
+@{
+    ViewData["Title"] = "Simular e registrar aluguel";
+    Carro carro = Model.Carro!;
+}
+
+<h1 class="h3 mb-3">Simular e registrar aluguel</h1>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">@carro.Marca @carro.Modelo</h5>
+                <p class="text-muted mb-1">Placa @carro.Placa</p>
+                <p class="text-muted mb-1">Ano @carro.AnoFabricacao | @carro.Quilometragem km</p>
+                <p class="fs-5 fw-semibold mb-0">@Formato.Brl(carro.ValorDiaria) <small class="text-muted fw-normal">por dia</small></p>
+            </div>
+            <div class="card-footer bg-white">
+                <a asp-page="/Index" class="small">Escolher outro veículo</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <form method="post" class="card card-body shadow-sm">
+            <input type="hidden" asp-for="IdCarro" />
+
+            <h2 class="h5">Período e local</h2>
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label asp-for="DataInicio" class="form-label">Início</label>
+                    <input asp-for="DataInicio" type="date" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="DataFim" class="form-label">Fim</label>
+                    <input asp-for="DataFim" type="date" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="LocalRetirada" class="form-label">Local de retirada</label>
+                    <input asp-for="LocalRetirada" class="form-control" />
+                </div>
+            </div>
+
+            @if (Model.PrecoSimulado.HasValue)
+            {
+                <div class="alert alert-success">
+                    Simulação: @Model.DiasSimulados dia(s) x @Formato.Brl(carro.ValorDiaria) =
+                    <strong>@Formato.Brl(Model.PrecoSimulado.Value)</strong>
+                </div>
+            }
+
+            <h2 class="h5">Dados do cliente</h2>
+            <div class="row g-3 mb-3">
+                <div class="col-md-8">
+                    <label asp-for="Nome" class="form-label">Nome</label>
+                    <input asp-for="Nome" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Cpf" class="form-label">CPF</label>
+                    <input asp-for="Cpf" class="form-control" placeholder="somente números" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Telefone" class="form-label">Telefone</label>
+                    <input asp-for="Telefone" class="form-control" />
+                </div>
+                <div class="col-md-5">
+                    <label asp-for="Email" class="form-label">E-mail</label>
+                    <input asp-for="Email" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Cnh" class="form-label">CNH</label>
+                    <input asp-for="Cnh" class="form-control" />
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" asp-page-handler="Simular" class="btn btn-outline-dark">Simular preço</button>
+                <button type="submit" asp-page-handler="Registrar" class="btn btn-dark">Registrar pedido</button>
+            </div>
+        </form>
+    </div>
+</div>

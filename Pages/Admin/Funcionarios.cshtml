@@ -1,0 +1,73 @@
+@page
+@model RimacAutomobill.Pages.AdminFuncionariosModel
+@{
+    ViewData["Title"] = "Funcionários";
+}
+
+<h1 class="h3 mb-3">Funcionários</h1>
+
+<form method="post" asp-page-handler="Cadastrar" class="card card-body shadow-sm mb-4">
+    <h2 class="h5">Cadastrar funcionário</h2>
+    <div class="row g-2">
+        <div class="col-md-3"><input asp-for="Nome" class="form-control" placeholder="Nome" /></div>
+        <div class="col-md-2"><input asp-for="Cpf" class="form-control" placeholder="CPF (números)" /></div>
+        <div class="col-md-2">
+            <select asp-for="Perfil" class="form-select">
+                <option value="Operador">Operador</option>
+                <option value="Administrador">Administrador</option>
+            </select>
+        </div>
+        <div class="col-md-2"><input asp-for="Login" class="form-control" placeholder="Login" /></div>
+        <div class="col-md-2"><input asp-for="Senha" type="password" class="form-control" placeholder="Senha (mín. 6)" /></div>
+        <div class="col-md-1 d-grid"><button type="submit" class="btn btn-dark">Salvar</button></div>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Perfil</th>
+                <th>Login</th>
+                <th>Admissão</th>
+                <th>Situação</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var f in Model.Funcionarios)
+            {
+                <tr>
+                    <td>@f.IdFuncionario</td>
+                    <td>@f.Nome</td>
+                    <td>@f.CPF</td>
+                    <td>@(f is Administrador ? "Administrador" : "Operador")</td>
+                    <td>@f.Login</td>
+                    <td>@Formato.Data(f.DataAdmissao)</td>
+                    <td>
+                        @if (f.Ativo)
+                        {
+                            <span class="badge bg-success">Ativo</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inativo</span>
+                        }
+                    </td>
+                    <td>
+                        @if (f.Ativo)
+                        {
+                            <form method="post" asp-page-handler="Desativar" asp-route-id="@f.IdFuncionario" class="d-inline"
+                                  onsubmit="return confirm('Desativar este funcionário?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Desativar</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

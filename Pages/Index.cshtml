@@ -1,0 +1,45 @@
+@page
+@model RimacAutomobill.Pages.IndexModel
+@{
+    ViewData["Title"] = "Veículos disponíveis";
+}
+
+<h1 class="h3 mb-1">Veículos disponíveis</h1>
+<p class="text-muted">Escolha um veículo para simular o preço e registrar o aluguel.</p>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input name="Modelo" value="@Model.Modelo" class="form-control" placeholder="Modelo (ex.: Nevera)" />
+    </div>
+    <div class="col-md-4">
+        <input name="ValorMaximo" type="number" min="0" step="1" value="@Model.ValorMaximo" class="form-control" placeholder="Valor máximo da diária (R$)" />
+    </div>
+    <div class="col-md-3 d-grid">
+        <button type="submit" class="btn btn-dark">Buscar</button>
+    </div>
+</form>
+
+@if (Model.Carros.Count == 0)
+{
+    <div class="alert alert-info">Nenhum veículo disponível para os critérios informados.</div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var carro in Model.Carros)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@carro.Marca @carro.Modelo</h5>
+                        <p class="text-muted mb-2">Placa @carro.Placa | Ano @carro.AnoFabricacao | @carro.Quilometragem km</p>
+                        <p class="fs-5 fw-semibold mb-0">@Formato.Brl(carro.ValorDiaria) <small class="text-muted fw-normal">por dia</small></p>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <a class="btn btn-outline-dark w-100" asp-page="/Pedidos/Novo" asp-route-idCarro="@carro.IdCarro">Simular / Alugar</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
